@@ -1,0 +1,41 @@
+defaults:
+  - data: cfg/rm_lift/img
+
+wm:
+  # Pretrained WM run for Lift (provided)
+  ckpt_dir: /data2/minghao/wm_align/wm/outputs_robomimic_lift_full/2025-10-03/04-35-04
+  epoch: latest
+
+# Use lowdim obs from the HDF5 for proprio to ensure alignment
+proprio_path: /data2/minghao/data/robomimic/lift/ph_convert_full/proprios.pth
+
+# experiment
+experiment_folder: output
+experiment_name: lift
+
+# data param
+horizon: 16
+obs_horizon: 1
+action_horizon: 1
+lowdim_obs: [robot0_eef_pos, robot0_eef_quat, robot0_gripper_qpos]
+rgb_obs: [agentview_image, robot0_eye_in_hand_image]
+batch_size: 256
+n_workers: 4
+
+# misc
+seed: 1
+save_video: false
+use_tb: true
+use_wandb: false
+name: process_sdvae_data
+
+# reconstruction viz
+reconstruct_visual: false
+reconstruct_max_episodes: 4
+reconstruct_frames: [0, -1]
+reconstruct_save_video: false
+reconstruct_dir: reconstructions
+
+hydra:
+  run:
+    dir: ./experiments/${experiment_folder}/${experiment_name}

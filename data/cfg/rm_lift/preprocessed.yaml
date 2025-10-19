@@ -1,0 +1,23 @@
+defaults:
+  - _self_
+
+name: rm_lift_preprocessed_data
+
+meta:
+  lowdim_obs: [robot0_eef_pos, robot0_eef_quat, robot0_gripper_qpos]
+  rgb_obs: [agentview_image]
+  rgb_viz: agentview_image
+
+dataset_cfg:
+  _target_: datasets.robomimic_dset.load_robomimic_slice_train_val
+  data_path: /data2/minghao/data/robomimic/lift/ph_convert_full
+  with_velocity: true
+  n_rollout: null
+  normalize_action: true
+  split_ratio: 0.9
+  num_hist: ${obs_horizon}
+  num_pred: 0
+  frameskip: 0
+  transform:
+    _target_: datasets.img_transforms.default_transform
+    img_size: 384

@@ -1,0 +1,108 @@
+_target_: data.robomimic_latent_data.RobomimicData
+name: rm_lift_latent_img64_data
+
+# infra
+batch_size: ${batch_size}
+n_workers: ${n_workers}
+obs_horizon: ${obs_horizon}
+prefetch_factor: 2
+seq_length: ${horizon}
+
+# data paths
+train_path: /data2/minghao/data/robomimic/lift/ph/image_384_v15.hdf5
+eval_path: /data2/minghao/data/robomimic/lift/ph/image_384_v15.hdf5
+train_latent_path: /data2/minghao/wm_align/latent_diffusion_planning/experiments/output/lift/latent.hdf5
+eval_latent_path: /data2/minghao/wm_align/latent_diffusion_planning/experiments/output/lift/latent.hdf5
+train_n_episode_overfit: null # override this!
+eval_n_episode_overfit: null
+
+meta:
+  lowdim_obs:
+    - robot0_joint_pos
+    - robot0_gripper_qpos
+    - robot0_joint_vel
+    - robot0_eef_pos
+    - robot0_eef_quat
+    - robot0_eef_quat_site
+    - robot0_gripper_qvel
+    - robot0_joint_pos_cos
+    - robot0_joint_pos_sin
+  rgb_obs: [latent_agentview_image]
+  rgb_viz: agentview_image
+  shape_meta:
+    ac_dim: 7
+    all_shapes:
+      robot0_joint_pos: [7]
+      robot0_gripper_qpos: [2]
+      robot0_joint_vel: [7]
+      robot0_eef_pos: [3]
+      robot0_eef_quat: [4]
+      robot0_eef_quat_site: [4]
+      robot0_gripper_qvel: [2]
+      robot0_joint_pos_cos: [7]
+      robot0_joint_pos_sin: [7]
+      object: [10]
+      robot0_eye_in_hand_image: [64, 64, 3]
+      agentview_image: [64, 64, 3]
+      latent_agentview_image: [12544]
+      latent_robot0_eye_in_hand_image: [12544]
+      optimal: [1]
+    use_images: True
+  obs_normalization:
+    obs:
+      robot0_joint_pos:
+        min: [-0.31469024007067276, 0.14356012360901324, -0.14256313902569115, -2.6931821182567037, -0.2216692106514714, 2.6766114358657234, -0.062146580544606006]
+        max: [0.24666759216858203, 0.9824681994107461, 0.23201719495708797, -1.837119275239877, 0.18358119068566245, 3.4184893125177975, 1.406361275512237]
+      robot0_gripper_qpos:
+        min: [0.014594701327638617, -0.04041522841568241]
+        max: [0.040213316926443865, -0.01722645270059021]
+      robot0_joint_vel:
+        min: [-0.2697519263151216, -1.642809928536424, -0.5578370716115919, -2.1684630020520577, -0.5810371958840703, -1.008532916248931, -0.8845458555729633]
+        max: [0.25039425282824423, 1.0793417088966044, 0.3129306094916241, 1.0588935044939236, 0.6203987128439519, 0.5189709944823977, 0.8680764625751343]
+      robot0_eef_pos:
+        min: [-0.14770599100059012, -0.04694268985768743, 0.8088407697590372]
+        max: [0.06220794489936083, 0.05273711419647426, 1.0375651203921512]
+      robot0_eef_quat:
+        min: [0.9416617012851437, -0.25730392418027087, -0.02228983613155893, -0.05882456097560734]
+        max: [0.9999792253900833, 0.33107464542775367, 0.16184608201950207, 0.04524171109344273]
+      robot0_eef_quat_site:
+        min: [-0.7909858226776123, -0.8803038001060486, -0.07804740220308304, 1.9332924239279237e-06]
+        max: [0.8646877408027649, 0.9002181887626648, 0.12850205600261688, 0.12618930637836456]
+      robot0_gripper_qvel:
+        min: [-0.1795351560449173, -0.08644213859030422]
+        max: [0.08623758973554779, 0.18836558530182088]
+      robot0_joint_pos_cos:
+        min: [0.9508923020257175, 0.5549710190348724, 0.9732045392460856, -0.9011373269657541, 0.9755318187347047, -0.9999999981120147, 0.16369502902354552]
+        max: [0.9999999999946457, 0.9897129312952966, 0.9999999999974424, -0.26318580620459964, 0.9999999999923357, -0.8938299878498518, 0.9999999732383422]
+      robot0_joint_pos_sin:
+        min: [-0.3095219377495426, 0.14306751422622627, -0.1420807147522813, -0.9647451639746296, -0.21985829671895277, -0.27337183978551194, -0.06210658454128397]
+        max: [0.2441737801863811, 0.8318696821205802, 0.22994113331636473, -0.43353375641236463, 0.18255174974415708, 0.44840601336326197, 0.9865109920690092]
+      object:
+        min: [-0.05271721778368906, -0.037547893000257654, 0.8131908738720617, -0.08450244370404303, -0.09102311873843925, -0.03395645095708925, -0.999992482243558, -0.041413545981711646, -0.05303406647368318, -0.21365348985895305]
+        max: [0.03492371871315235, 0.05097657654039918, 0.8980019520506166, 0.07220515577460675, 0.05683488156610289, 0.9998702039743633, 0.9999912387991374, 0.17206149074302776, 0.045549430926795254, 0.011907737565337917]
+      agentview_image:
+        min: 0
+        max: 255
+      robot0_eye_in_hand_image:
+        min: 0
+        max: 255
+      latent_agentview_image:
+        min: -10
+        max: 10
+      latent_robot0_eye_in_hand_image:
+        min: -7
+        max: 7
+    actions:
+      clip_min: -1
+      clip_max: 1
+
+
+env_params:
+  obs_horizon: ${obs_horizon}
+  rgb_viz: ${data.meta.rgb_viz}
+  env_kwargs:
+    lowdim_obs: ${data.meta.lowdim_obs}
+    rgb_obs: ${data.meta.rgb_obs}
+    render: false
+    render_offscreen: true
+    horizon: 400
